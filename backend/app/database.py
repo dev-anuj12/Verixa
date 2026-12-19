@@ -13,10 +13,13 @@ logger = logging.getLogger("verixa.db")
 
 
 def _make_engine(database_url: str) -> Engine:
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://") :]
     connect_args = {}
+    engine_kwargs: dict = {"future": True, "pool_pre_ping": True}
     if database_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
-    engine = create_engine(database_url, connect_args=connect_args, future=True)
+    engine = create_engine(database_url, connect_args=connect_args, **engine_kwargs)
 
     if database_url.startswith("sqlite"):
         @event.listens_for(engine, "connect")
@@ -73,7 +76,7 @@ def _apply_additive_migrations(target_engine: Engine) -> None:
             ("sha256_hash", "VARCHAR(64)"),
             ("mime_type", "VARCHAR(120)"),
             ("size_bytes", "INTEGER"),
-            ("uploaded_at", "DATETIME"),
+            ("uploaded_at", "TIMESTAMP" if not target_engine.dialect.name.startswith("sqlite") else "DATETIME"),
         ],
     }
 
