@@ -15,6 +15,13 @@ logger = logging.getLogger("verixa.db")
 def _make_engine(database_url: str) -> Engine:
     if database_url.startswith("postgres://"):
         database_url = "postgresql://" + database_url[len("postgres://") :]
+    if (
+        database_url.startswith("postgresql://")
+        and ".render.com" in database_url
+        and "sslmode=" not in database_url
+    ):
+        sep = "&" if "?" in database_url else "?"
+        database_url = f"{database_url}{sep}sslmode=require"
     connect_args = {}
     engine_kwargs: dict = {"future": True, "pool_pre_ping": True}
     if database_url.startswith("sqlite"):
@@ -92,13 +99,26 @@ def _apply_additive_migrations(target_engine: Engine) -> None:
 
 
 def init_db(target_engine: Engine | None = None, target_session_maker=None) -> None:
+    import time
+    from sqlalchemy.exc import OperationalError
     from app import auth, models  # noqa: F401
 
     eng = target_engine or engine
     sess_cls = target_session_maker or SessionLocal
 
-    Base.metadata.create_all(bind=eng)
-    _apply_additive_migrations(eng)
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            Base.metadata.create_all(bind=eng)
+            _apply_additive_migrations(eng)
+            last_exc = None
+            break
+        except OperationalError as exc:
+            last_exc = exc
+            logger.warning("Database init attempt %d/3 failed (%s); retrying...", attempt + 1, exc)
+            time.sleep(2)
+    if last_exc is not None:
+        raise last_exc
 
     with sess_cls() as db:
         demo = auth.ensure_demo_user(db)
