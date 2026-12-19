@@ -1,0 +1,7 @@
+SAMPLE DATA - Fictional BIS CRS manual verification record (for testing only)
+cert_number: R-41098234
+manufacturer: AeroTech Global Manufacturing
+brand: AeroTech
+model: AX14-2025
+record_status: operative
+expiry_date: 2028-10-15

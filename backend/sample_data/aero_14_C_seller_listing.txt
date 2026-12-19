@@ -1,0 +1,11 @@
+SAMPLE DATA - Fictional third-party seller listing text
+Retailer Marketplace Listing - Free Shipping - Order Today
+Product Name: Aero 14 Ultrabook
+Brand: AeroTech
+Model Number: AX14-2025
+Storage: 512 GB SSD
+RAM: 16 GB LPDDR5
+Built with military-grade durability for demanding travel environments.
+IP-rated splash resistant keyboard deck for everyday peace of mind.
+Enjoy up to 20-hour battery life on a single charge.
+Limited stock available — seller does not specify warranty terms or publication date.

@@ -1,0 +1,13 @@
+SAMPLE DATA - Fictional third-party seller listing text
+Marketplace Store Listing - Buy Now
+Published Date: 2026-10-01
+Product Name: Zenith Pro 15
+Brand: Zenith Computing
+Model Number: ZP15-2025
+Processor: Intel Core Ultra 7 155H
+RAM: 32 GB DDR5
+Storage: 1 TB NVMe SSD
+Battery: 14 hours
+OS: Windows 11 Pro
+Price: $1,699
+Revolutionary studio-quality sound and unmatched display clarity.

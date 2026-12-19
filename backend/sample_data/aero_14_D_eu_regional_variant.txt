@@ -1,0 +1,13 @@
+SAMPLE DATA - Fictional European regional variant datasheet
+Document Type: Manufacturer Specification Sheet
+Published Date: 2026-10-20
+Product Name: Aero 14 Ultrabook (EU Edition)
+Brand: AeroTech
+Model Number: AX14-2025-EU
+SKU: AX14-2025-EU
+Region: EU
+Colour: Space Grey
+RAM: 32 GB LPDDR5X
+Storage: 1 TB NVMe SSD
+Display: 14 inch OLED 2.8K
+Note: This regional SKU differs from standard AX14-2025.

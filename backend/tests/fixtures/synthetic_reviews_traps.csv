@@ -1,0 +1,9 @@
+review_id,date,rating,review_text
+S-01,2026-10-01,5,"SYNTHETIC: No overheating issues at all even during gaming."
+S-02,2026-10-02,5,"SYNTHETIC: Never experienced overheating or fan noise."
+S-03,2026-10-03,2,"SYNTHETIC: Battery drains very fast during calls."
+S-04,2026-10-03,2,"SYNTHETIC:   Battery   drains very fast during calls."
+S-05,2026-10-04,2,"SYNTHETIC: Battery drains very fast during calls."
+S-06,2026-10-05,3,"SYNTHETIC: Screen brightness could be better outdoors."
+S-07,2026-10-06,2,"SYNTHETIC: Battery backup drops quickly on Wi-Fi."
+S-08,2026-10-07,4,"SYNTHETIC: Lightweight laptop with solid keyboard."

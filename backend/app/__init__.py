@@ -1,0 +1,1 @@
+"""VERIXA backend application package."""

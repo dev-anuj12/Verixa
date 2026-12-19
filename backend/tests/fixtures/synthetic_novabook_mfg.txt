@@ -1,0 +1,12 @@
+# SYNTHETIC TEST FIXTURE — NOT REAL EVIDENCE
+# Product: NovaBook S14 (fictional)
+Brand: NovaCorp
+Model Number: NB14-2026
+SKU: NB14-2026-IN
+Region: IN
+RAM: 16 GB LPDDR5
+Storage: 512 GB NVMe SSD
+Battery: 56 Wh
+Warranty: 1 year limited warranty
+Published Date: 2026-11-01
+BIS CRS Registration: R-99001122

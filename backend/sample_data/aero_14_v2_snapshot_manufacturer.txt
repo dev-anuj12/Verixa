@@ -1,0 +1,14 @@
+SAMPLE DATA - Fictional updated Aero 14 manufacturer revision (Snapshot 2)
+Document Type: Manufacturer Specification Sheet
+Published Date: 2026-12-01
+Product Name: Aero 14 Ultrabook
+Brand: AeroTech
+Model Number: AX14-2025
+Processor: Intel Core Ultra 5 125H
+RAM: 16 GB LPDDR5
+Storage: 512 GB NVMe SSD
+Display: 14 inch FHD IPS 60Hz
+Battery: 9 hours video playback
+Warranty: 2 years limited manufacturer warranty
+Price: $999
+Certification: IP53 splash-resistant chassis tested to IEC 60529 standards.

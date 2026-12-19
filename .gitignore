@@ -1,0 +1,19 @@
+# Python / backend
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.venv/
+venv/
+.env
+.jwt_secret
+backend/uploads/
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+.next/
+out/
+.env.local
+tsconfig.tsbuildinfo
+*.log
