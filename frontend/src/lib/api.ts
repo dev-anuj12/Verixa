@@ -22,6 +22,9 @@ import type {
   VaultItemOut,
 } from "./types_v2";
 import type {
+  ExploreCompareResponse,
+  ExploreProductDetail,
+  ExploreSearchResponse,
   IntegrationProviderStatus,
   IntegrationTestResult,
   InvoiceExtractionRecord,
@@ -402,6 +405,52 @@ export const api = {
         body: JSON.stringify({ provider_id: providerId }),
       }
     ),
+  exploreSources: () => apiFetch<{ sources: ShoppingSourceCoverage[] }>("/api/explore/sources"),
+  exploreSearch: (params: {
+    q: string;
+    category?: string;
+    brand?: string;
+    min_price?: number;
+    max_price?: number;
+    retailer?: string;
+    availability?: string;
+    sort?: string;
+    direct_urls?: string[];
+    include_demo?: boolean;
+  }) => {
+    const qs = new URLSearchParams();
+    qs.set("q", params.q);
+    if (params.category) qs.set("category", params.category);
+    if (params.brand) qs.set("brand", params.brand);
+    if (params.min_price != null) qs.set("min_price", String(params.min_price));
+    if (params.max_price != null) qs.set("max_price", String(params.max_price));
+    if (params.retailer) qs.set("retailer", params.retailer);
+    if (params.availability) qs.set("availability", params.availability);
+    if (params.sort) qs.set("sort", params.sort);
+    if (params.direct_urls && params.direct_urls.length > 0) {
+      qs.set("direct_urls", params.direct_urls.join(","));
+    }
+    if (params.include_demo) qs.set("include_demo", "true");
+    return apiFetch<ExploreSearchResponse>(`/api/explore/search?${qs.toString()}`);
+  },
+  exploreProduct: (listingId: number) =>
+    apiFetch<ExploreProductDetail>(`/api/explore/product/${listingId}`),
+  exploreCompare: (listingIds: number[]) =>
+    apiFetch<ExploreCompareResponse>("/api/explore/compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ listing_ids: listingIds }),
+    }),
+  exploreVerify: (payload: {
+    listing_ids: number[];
+    category?: string;
+    manufacturer_url?: string;
+  }) =>
+    apiFetch<AnalysisDetail>("/api/explore/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
 };
 
 export function formatDate(iso?: string | null): string {

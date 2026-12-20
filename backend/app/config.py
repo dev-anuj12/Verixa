@@ -171,6 +171,7 @@ DEFAULT_FEATURE_FLAGS: Dict[str, bool] = {
     "FEATURE_ORCHESTRATOR": True,
     "FEATURE_SHOPPING": True,
     "FEATURE_INVOICE": True,
+    "FEATURE_EXPLORE": True,
 }
 
 

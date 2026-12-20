@@ -14,6 +14,7 @@ from app.database import SessionLocal, init_db
 from app.routes import router as api_router
 from app.routes_v2 import router as api_v2_router
 from app.routes_v3 import router as api_v3_router
+from app.exploration_routes import router as explore_router
 from app.schemas import HealthResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -119,6 +120,7 @@ def create_app() -> FastAPI:
     app.include_router(api_router)
     app.include_router(api_v2_router)
     app.include_router(api_v3_router)
+    app.include_router(explore_router)
 
     return app
 

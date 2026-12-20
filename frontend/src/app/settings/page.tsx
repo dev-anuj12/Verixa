@@ -20,6 +20,7 @@ const FLAG_LABELS: Record<string, string> = {
   FEATURE_ORCHESTRATOR: "Orchestrator Step Logs",
   FEATURE_SHOPPING: "Smart Shopping (India)",
   FEATURE_INVOICE: "AI Invoice Upload",
+  FEATURE_EXPLORE: "Global Explore & Comparison",
 };
 
 export default function SettingsPage() {

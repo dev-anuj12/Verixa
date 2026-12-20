@@ -140,3 +140,53 @@ export interface IntegrationTestResult {
   status: string;
   message: string;
 }
+
+export interface ExploreListing extends ShoppingListingItem {
+  variant_key: string;
+  availability: string;
+  raw_text?: string | null;
+  original_price_inr?: number | null;
+  discount_pct?: number | null;
+  rating?: number | null;
+  review_count?: number | null;
+}
+
+export interface ExploreSearchResponse {
+  search_id?: number | null;
+  query: string;
+  category: string;
+  is_demo: boolean;
+  cache_hit: boolean;
+  total_results: number;
+  listings: ExploreListing[];
+  matches: ProductMatchGroup[];
+  coverage: ShoppingSourceCoverage[];
+  available_brands: string[];
+  available_retailers: string[];
+}
+
+export interface ExploreProductDetail {
+  listing: ExploreListing;
+  exact_retailer_matches: ExploreListing[];
+  variant_warnings: string[];
+}
+
+export interface ExploreCompareResponse {
+  items: ExploreListing[];
+  variant_mismatch: boolean;
+  variant_warning?: string | null;
+  pricing: {
+    lowest_price_inr?: number | null;
+    highest_price_inr?: number | null;
+    price_spread_inr?: number | null;
+  };
+  spec_rows: Array<{
+    field_key: string;
+    label: string;
+    values: Record<string, string>;
+    status: "CONSISTENT" | "CONFLICTING" | "DIFFERENT_VARIANT" | "MISSING";
+  }>;
+  conflicting_fields: string[];
+  missing_fields_by_listing: Record<string, string[]>;
+  evidence_note: string;
+}

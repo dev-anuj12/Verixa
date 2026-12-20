@@ -8,6 +8,7 @@ import { BrandLogo } from "./BrandLogo";
 
 const NAV_LINKS = [
   { href: "/#home", label: "Home" },
+  { href: "/explore", label: "Explore" },
   { href: "/shopping", label: "Smart Shopping" },
   { href: "/verify/invoice", label: "Upload Bill" },
   { href: "/#features", label: "Features" },

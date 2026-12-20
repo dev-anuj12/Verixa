@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Compass,
   FileBarChart2,
   FolderLock,
   GitCompareArrows,
@@ -32,6 +33,7 @@ import { ModeBadge } from "./StatusBadge";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/explore", label: "Explore", icon: Compass },
   { href: "/shopping", label: "Smart Shopping", icon: ShoppingBag },
   { href: "/verify", label: "Verify Product", icon: SearchCheck },
   { href: "/verify/invoice", label: "Upload Bill", icon: ReceiptText },
