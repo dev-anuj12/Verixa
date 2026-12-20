@@ -570,8 +570,22 @@ export default function ExplorePage() {
           </div>
         )}
 
+        {/* Loading Skeletons */}
+        {searching && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[1, 2, 3].map((k) => (
+              <div key={k} className="card p-4 space-y-3 animate-pulse">
+                <div className="h-52 w-full rounded-xl bg-slate-100" />
+                <div className="h-3 w-1/3 rounded bg-slate-100" />
+                <div className="h-4 w-5/6 rounded bg-slate-100" />
+                <div className="h-6 w-1/2 rounded bg-slate-100" />
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Search Results Grid */}
-        {result && (
+        {!searching && result && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -615,13 +629,13 @@ export default function ExplorePage() {
                   return (
                     <div
                       key={item.id}
-                      className={`card p-4 flex flex-col justify-between gap-3 transition ${
+                      className={`card p-4 flex flex-col justify-between gap-3 transition hover:shadow-md ${
                         isSelected ? "ring-2 ring-accent-600 border-accent-600" : ""
                       }`}
                     >
                       <div className="space-y-3">
                         {/* Image + Badges */}
-                        <div className="relative h-44 w-full rounded-xl bg-slate-50 border border-slate-100 overflow-hidden flex items-center justify-center">
+                        <div className="relative h-52 w-full rounded-xl bg-[#F7F8FA] border border-slate-100 overflow-hidden flex items-center justify-center">
                           {item.image_url ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img

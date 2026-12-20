@@ -32,17 +32,35 @@ import {
 import { ModeBadge } from "./StatusBadge";
 import { getStoredLocale, LOCALE_LABELS, setStoredLocale, type VerixaLocale } from "@/lib/i18n";
 
-const NAV_ITEMS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/explore", label: "Explore", icon: Compass },
-  { href: "/shopping", label: "Smart Shopping", icon: ShoppingBag },
-  { href: "/verify", label: "Verify Product", icon: SearchCheck },
-  { href: "/verify/invoice", label: "Upload Bill", icon: ReceiptText },
-  { href: "/compare", label: "Compare", icon: GitCompareArrows },
-  { href: "/history", label: "History", icon: History },
-  { href: "/vault", label: "Evidence Vault", icon: FolderLock },
-  { href: "/reports", label: "Reports", icon: FileBarChart2 },
-  { href: "/settings", label: "Settings", icon: Settings },
+const NAV_GROUPS = [
+  {
+    label: "Discovery",
+    items: [
+      { href: "/explore", label: "Explore", icon: Compass },
+      { href: "/shopping", label: "Smart Shopping", icon: ShoppingBag },
+    ],
+  },
+  {
+    label: "Verification",
+    items: [
+      { href: "/verify", label: "Verify Product", icon: SearchCheck },
+      { href: "/verify/invoice", label: "Upload Bill", icon: ReceiptText },
+      { href: "/compare", label: "Compare", icon: GitCompareArrows },
+    ],
+  },
+  {
+    label: "Workspace",
+    items: [
+      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/history", label: "History", icon: History },
+      { href: "/vault", label: "Evidence Vault", icon: FolderLock },
+      { href: "/reports", label: "Reports", icon: FileBarChart2 },
+    ],
+  },
+  {
+    label: "System",
+    items: [{ href: "/settings", label: "Settings", icon: Settings }],
+  },
 ];
 
 export function AppShell({
@@ -138,31 +156,35 @@ export function AppShell({
         </button>
       </div>
 
-      <nav className="flex-1 space-y-0.5 px-3 py-4">
-        <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-          Menu
-        </div>
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            pathname === item.href ||
-            (item.href === "/history" && pathname.startsWith("/results/"));
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                isActive
-                  ? "bg-slate-100 text-navy-900 font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
-              }`}
-            >
-              <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-accent-600" : "text-slate-400"}`} />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
+      <nav className="flex-1 space-y-4 px-3 py-4 overflow-y-auto">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.label} className="space-y-0.5">
+            <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              {group.label}
+            </div>
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                pathname === item.href ||
+                (item.href === "/history" && pathname.startsWith("/results/"));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    isActive
+                      ? "bg-slate-100 text-navy-900 font-semibold"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-accent-600" : "text-slate-400"}`} />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
       <div className="border-t border-slate-100 p-4 space-y-3">
