@@ -290,9 +290,18 @@ const FEATURES: FeatureSpec[] = [
   },
 ];
 
+const MODULE_GROUPS = [
+  { id: "all", label: "All 12 Modules", nums: null },
+  { id: "identity", label: "Identity & Ledger", nums: ["01", "02"] },
+  { id: "specs", label: "Specs & Claims", nums: ["03", "04", "06", "07"] },
+  { id: "conditions", label: "Conditions & Certs", nums: ["05", "08", "09"] },
+  { id: "vault", label: "Evidence & Comparison", nums: ["10", "11", "12"] },
+] as const;
+
 export function SolutionSection() {
   const reduced = useReducedMotion();
   const [activeId, setActiveId] = useState(FEATURES[0].id);
+  const [groupFilter, setGroupFilter] = useState<string>("all");
 
   useEffect(() => {
     const els = FEATURES.map((f) => document.getElementById(f.id)).filter(
@@ -329,13 +338,32 @@ export function SolutionSection() {
             Twelve coordinated, evidence-backed checks — AI handles extraction and explanation,
             while deterministic Python code computes every status, count, and diff.
           </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {MODULE_GROUPS.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setGroupFilter(g.id)}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-medium border transition ${
+                  groupFilter === g.id
+                    ? "bg-navy-900 text-white border-navy-900"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10">
           {/* Sticky scrollspy rail (desktop) */}
           <aside className="hidden lg:block lg:col-span-3" aria-label="Feature index">
             <div className="sticky top-28 space-y-1">
-              {FEATURES.map((f) => {
+              {FEATURES.filter((f) => {
+                const grp = MODULE_GROUPS.find((g) => g.id === groupFilter);
+                return !grp?.nums || (grp.nums as readonly string[]).includes(f.num);
+              }).map((f) => {
                 const isActive = activeId === f.id;
                 return (
                   <a
@@ -357,7 +385,10 @@ export function SolutionSection() {
 
           {/* Alternating feature rows */}
           <div className="lg:col-span-9 space-y-10">
-            {FEATURES.map((f, idx) => {
+            {FEATURES.filter((f) => {
+              const grp = MODULE_GROUPS.find((g) => g.id === groupFilter);
+              return !grp?.nums || (grp.nums as readonly string[]).includes(f.num);
+            }).map((f, idx) => {
               const flip = idx % 2 === 1;
               return (
                 <motion.div

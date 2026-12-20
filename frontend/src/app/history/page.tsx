@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Download, ExternalLink, History, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { Download, ExternalLink, History, Loader2, RefreshCw, Search, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { SampleBadge, StatusBadge } from "@/components/StatusBadge";
 import { api, formatDate } from "@/lib/api";
@@ -13,6 +13,8 @@ export default function HistoryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const load = async () => {
     setLoading(true);
@@ -86,9 +88,33 @@ export default function HistoryPage() {
           </Link>
         </div>
       ) : (
-        <div className="card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+        <div className="space-y-4">
+          <div className="card p-3.5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div className="relative flex-1">
+              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search history by product name, brand, or model..."
+                className="input-field pl-9 text-xs"
+              />
+            </div>
+            <select
+              aria-label="Filter history by status"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="input-field sm:w-44 text-xs"
+            >
+              <option value="all">All Statuses</option>
+              <option value="complete">Complete</option>
+              <option value="failed">Failed</option>
+              <option value="queued">Queued / Running</option>
+            </select>
+          </div>
+          <div className="card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
               <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="px-5 py-3">Product</th>
@@ -101,7 +127,18 @@ export default function HistoryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {items.map((item) => (
+                {items
+                  .filter((item) => {
+                    if (statusFilter !== "all" && item.status !== statusFilter) return false;
+                    const q = searchQuery.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      item.product_name.toLowerCase().includes(q) ||
+                      (item.brand || "").toLowerCase().includes(q) ||
+                      (item.model_number || "").toLowerCase().includes(q)
+                    );
+                  })
+                  .map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -180,6 +217,7 @@ export default function HistoryPage() {
               </tbody>
             </table>
           </div>
+        </div>
         </div>
       )}
     </AppShell>
