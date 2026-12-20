@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getToken } from "@/lib/auth";
+import { getStoredLocale, UI_COPY, type VerixaLocale } from "@/lib/i18n";
 
 type HeroTab = "overview" | "claims" | "identity";
 
@@ -201,15 +202,24 @@ function HeroInteractiveProductCard() {
 
 export function HeroSection() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [locale, setLocale] = useState<VerixaLocale>("en");
 
   useEffect(() => {
     const sync = () => setLoggedIn(Boolean(getToken()));
+    const syncLoc = () => setLocale(getStoredLocale());
     sync();
+    syncLoc();
     window.addEventListener("verixa-auth-changed", sync);
-    return () => window.removeEventListener("verixa-auth-changed", sync);
+    window.addEventListener("verixa-locale-changed", syncLoc);
+    return () => {
+      window.removeEventListener("verixa-auth-changed", sync);
+      window.removeEventListener("verixa-locale-changed", syncLoc);
+    };
   }, []);
 
   const verifyHref = loggedIn ? "/verify" : "/login?next=/verify";
+  const exploreHref = loggedIn ? "/explore" : "/login?next=/explore";
+  const copy = UI_COPY[locale];
 
   return (
     <section
@@ -241,29 +251,28 @@ export function HeroSection() {
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08] text-white">
-            Before You Buy.{" "}
-            <span className="text-accent-500">Verify What You Believe.</span>
+            {copy.heroTitlePrefix}{" "}
+            <span className="text-accent-500">{copy.heroTitleAccent}</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-            Uncover misleading claims, conflicting specifications and hidden purchase
-            conditions with evidence-driven product verification.
+            {copy.heroSubtitle}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
-              href={verifyHref}
+              href={exploreHref}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600 px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-lg shadow-accent-600/25 transition hover:bg-accent-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              Verify a Product
+              {copy.exploreCta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/#features"
+              href={verifyHref}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm sm:text-base font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
             >
-              Explore VERIXA
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              {copy.verifyCta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 

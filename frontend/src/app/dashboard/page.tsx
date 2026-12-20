@@ -85,6 +85,50 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {/* Quick Actions */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <Link
+          href="/explore"
+          className="card p-3.5 hover:border-accent-500 transition flex items-center justify-between gap-2"
+        >
+          <div>
+            <div className="text-xs font-semibold text-navy-900">Explore Products</div>
+            <div className="text-[11px] text-slate-500">Search &amp; compare listings</div>
+          </div>
+          <ArrowRight className="h-4 w-4 text-accent-600 shrink-0" />
+        </Link>
+        <Link
+          href="/verify"
+          className="card p-3.5 hover:border-accent-500 transition flex items-center justify-between gap-2"
+        >
+          <div>
+            <div className="text-xs font-semibold text-navy-900">Verify a Product</div>
+            <div className="text-[11px] text-slate-500">Submit URL or datasheet</div>
+          </div>
+          <ArrowRight className="h-4 w-4 text-accent-600 shrink-0" />
+        </Link>
+        <Link
+          href="/compare"
+          className="card p-3.5 hover:border-accent-500 transition flex items-center justify-between gap-2"
+        >
+          <div>
+            <div className="text-xs font-semibold text-navy-900">Compare Products</div>
+            <div className="text-[11px] text-slate-500">Side-by-side verification</div>
+          </div>
+          <ArrowRight className="h-4 w-4 text-accent-600 shrink-0" />
+        </Link>
+        <Link
+          href="/reports"
+          className="card p-3.5 hover:border-accent-500 transition flex items-center justify-between gap-2"
+        >
+          <div>
+            <div className="text-xs font-semibold text-navy-900">View Reports</div>
+            <div className="text-[11px] text-slate-500">Download PDF reports</div>
+          </div>
+          <ArrowRight className="h-4 w-4 text-accent-600 shrink-0" />
+        </Link>
+      </div>
+
       {loading ? (
         <div className="card p-16 flex flex-col items-center justify-center text-slate-500">
           <Loader2 className="h-6 w-6 animate-spin text-accent-600 mb-3" />

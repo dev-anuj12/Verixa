@@ -30,6 +30,7 @@ import {
   type AuthUser,
 } from "@/lib/auth";
 import { ModeBadge } from "./StatusBadge";
+import { getStoredLocale, LOCALE_LABELS, setStoredLocale, type VerixaLocale } from "@/lib/i18n";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -62,6 +63,14 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [demoLoading, setDemoLoading] = useState(false);
+  const [locale, setLocale] = useState<VerixaLocale>("en");
+
+  useEffect(() => {
+    const syncLoc = () => setLocale(getStoredLocale());
+    syncLoc();
+    window.addEventListener("verixa-locale-changed", syncLoc);
+    return () => window.removeEventListener("verixa-locale-changed", syncLoc);
+  }, []);
 
   useEffect(() => {
     const syncUser = () => setUser(getStoredUser());
@@ -177,6 +186,25 @@ export function AppShell({
             <LogIn className="h-3.5 w-3.5" /> Sign In / Demo User
           </Link>
         )}
+
+        <div className="flex items-center gap-2">
+          <select
+            aria-label="Interface language"
+            value={locale}
+            onChange={(e) => {
+              const next = e.target.value as VerixaLocale;
+              setLocale(next);
+              setStoredLocale(next);
+            }}
+            className="rounded-lg border border-navy-700 bg-navy-800 px-2 py-1 text-[11px] font-medium text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+          >
+            {(Object.keys(LOCALE_LABELS) as VerixaLocale[]).map((loc) => (
+              <option key={loc} value={loc}>
+                {LOCALE_LABELS[loc]}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div>
           <div className="text-[11px] uppercase tracking-wider text-slate-400 mb-1">

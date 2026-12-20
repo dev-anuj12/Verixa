@@ -173,7 +173,7 @@ export default function ExplorePage() {
 
   return (
     <AppShell
-      title="Discover. Compare. Verify."
+      title="Find the Right Product. Verify Before You Buy."
       subtitle="Search products across shopping platforms. Compare real listings and verify product information before buying."
     >
       <div className="space-y-6">
@@ -192,7 +192,7 @@ export default function ExplorePage() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by product name, brand, model number (e.g. HP Pavilion 14, iPhone 16)..."
+                placeholder="Search mobile phones, laptops, appliances, brands or model numbers..."
                 className="input-field pl-10 py-2.5 text-sm"
               />
             </div>

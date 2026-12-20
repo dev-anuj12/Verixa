@@ -17,6 +17,7 @@ import {
 import { AppShell } from "@/components/AppShell";
 import { EvidencePanel } from "@/components/EvidencePanel";
 import { ProductOverviewCard } from "@/components/ProductOverviewCard";
+import { getStoredLocale, UI_COPY } from "@/lib/i18n";
 import { SampleBadge, StatusBadge } from "@/components/StatusBadge";
 import {
   ComplaintsPanel,
@@ -289,6 +290,24 @@ export default function ResultsPage() {
                 Evidence guard dropped {data.dropped_ungrounded_count} extracted item(s) whose snippets could not be matched verbatim in source text.
               </div>
             )}
+          </div>
+
+          <div className="card p-5 space-y-2.5">
+            <h3 className="text-sm font-semibold text-navy-900">
+              How to Read These Verification Results
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              {(["Supported", "Contradicted", "Unverified", "CONFLICTING", "MISSING"] as const).map(
+                (st) => (
+                  <div key={st} className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5">
+                    <div className="font-semibold text-navy-900">{st.replace("_", " ")}</div>
+                    <div className="text-slate-600 mt-0.5">
+                      {UI_COPY[getStoredLocale()].statusHelp[st]}
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
           </div>
 
           {data.provenance_layers && (
