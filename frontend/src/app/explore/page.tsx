@@ -82,6 +82,15 @@ export default function ExplorePage() {
       .exploreSources()
       .then((res) => setSources(res.sources || []))
       .catch(() => {});
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      const qParam = sp.get("q");
+      if (qParam && qParam.trim()) {
+        setQuery(qParam.trim());
+        runSearch(qParam.trim());
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const runSearch = async (
