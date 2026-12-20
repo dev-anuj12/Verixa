@@ -38,69 +38,98 @@ function HeroAuditPreview() {
         </div>
 
         {/* Product Summary Header */}
-        <div className="p-5 sm:p-6 grid sm:grid-cols-12 gap-5 items-center border-b border-slate-100">
-          <div className="sm:col-span-3 rounded-xl border border-slate-200 bg-[#F7F8FA] p-4 flex items-center justify-center h-28">
-            <svg
-              viewBox="0 0 120 76"
-              className="w-full h-full max-w-[100px]"
-              fill="none"
-              aria-label="Product illustration"
-            >
-              <rect x="18" y="10" width="84" height="50" rx="5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
-              <rect x="23" y="15" width="74" height="40" rx="2" fill="#F7F8FA" />
-              <path d="M38 30H68M38 38H58" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="84" cy="34" r="7" fill="#EFF6FF" stroke="#315EAA" strokeWidth="1.5" />
-              <path d="M81 34L83 36L87 32" stroke="#315EAA" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M8 62H112L106 68H14L8 62Z" fill="#CBD5E1" />
-            </svg>
-          </div>
-          <div className="sm:col-span-9 space-y-2 text-left">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
-                Image &amp; Specs Extracted
-              </span>
-              <span className="rounded-full border border-accent-100 bg-accent-50 px-2.5 py-0.5 text-[11px] font-medium text-accent-600">
-                Model &amp; SKU Matched
-              </span>
+        <div className="grid md:grid-cols-12 text-left">
+          {/* Mini Left Sidebar matching Reference 1 & 2 */}
+          <div className="hidden md:block md:col-span-3 border-r border-slate-200 bg-[#F7F8FA] p-4 space-y-1.5">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+              Menu
             </div>
-            <div className="text-base font-semibold text-navy-900">
-              Product Listing vs. Manufacturer Datasheet
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Every extracted specification, conflict, and claim links directly to verbatim quotations and source URLs. Missing specifications are never marked as contradicted.
-            </p>
+            {(
+              [
+                ["overview", "Specification Audit"],
+                ["claims", "Claim Verification"],
+                ["identity", "Variant & Identity"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setTab(key)}
+                className={`w-full text-left rounded-lg px-2.5 py-2 text-xs font-medium transition ${
+                  tab === key
+                    ? "bg-white text-navy-900 shadow-sm border border-slate-200"
+                    : "text-slate-600 hover:text-navy-900 hover:bg-white/60"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
-        </div>
 
-        {/* Interactive Tabs */}
-        <div
-          role="tablist"
-          aria-label="Preview verification layers"
-          className="flex gap-2 px-5 pt-2 border-b border-slate-200 bg-white"
-        >
-          {(
-            [
-              ["overview", "Specification Audit"],
-              ["claims", "Claim Verification"],
-              ["identity", "Variant & Identity"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              onClick={() => setTab(key)}
-              className={`border-b-2 px-3 py-2.5 text-xs font-medium transition ${
-                tab === key
-                  ? "border-accent-600 text-navy-900"
-                  : "border-transparent text-slate-500 hover:text-navy-900"
-              }`}
+          <div className="md:col-span-9">
+            <div className="p-5 sm:p-6 grid sm:grid-cols-12 gap-5 items-center border-b border-slate-100">
+              <div className="sm:col-span-3 rounded-xl border border-slate-200 bg-[#F7F8FA] p-4 flex items-center justify-center h-24">
+                <svg
+                  viewBox="0 0 120 76"
+                  className="w-full h-full max-w-[90px]"
+                  fill="none"
+                  aria-label="Product illustration"
+                >
+                  <rect x="18" y="10" width="84" height="50" rx="5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
+                  <rect x="23" y="15" width="74" height="40" rx="2" fill="#F7F8FA" />
+                  <path d="M38 30H68M38 38H58" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+                  <circle cx="84" cy="34" r="7" fill="#EFF6FF" stroke="#315EAA" strokeWidth="1.5" />
+                  <path d="M81 34L83 36L87 32" stroke="#315EAA" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M8 62H112L106 68H14L8 62Z" fill="#CBD5E1" />
+                </svg>
+              </div>
+              <div className="sm:col-span-9 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                    Image &amp; Specs Extracted
+                  </span>
+                  <span className="rounded-full border border-accent-100 bg-accent-50 px-2.5 py-0.5 text-[11px] font-medium text-accent-600">
+                    Model &amp; SKU Matched
+                  </span>
+                </div>
+                <div className="text-base font-semibold text-navy-900">
+                  Product Listing vs. Manufacturer Datasheet
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Every extracted specification, conflict, and claim links directly to verbatim quotations and source URLs. Missing specifications are never marked as contradicted.
+                </p>
+              </div>
+            </div>
+
+            {/* Mobile Tabs */}
+            <div
+              role="tablist"
+              aria-label="Preview verification layers"
+              className="flex md:hidden gap-2 px-5 pt-2 border-b border-slate-200 bg-white overflow-x-auto"
             >
-              {label}
-            </button>
-          ))}
-        </div>
+              {(
+                [
+                  ["overview", "Specification Audit"],
+                  ["claims", "Claim Verification"],
+                  ["identity", "Variant & Identity"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === key}
+                  onClick={() => setTab(key)}
+                  className={`border-b-2 px-3 py-2 text-xs font-medium whitespace-nowrap transition ${
+                    tab === key
+                      ? "border-accent-600 text-navy-900"
+                      : "border-transparent text-slate-500 hover:text-navy-900"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
 
         <div className="p-5 sm:p-6 bg-white text-left space-y-3 text-xs">
           {tab === "overview" && (
@@ -162,6 +191,8 @@ function HeroAuditPreview() {
               </span>
             </div>
           )}
+        </div>
+          </div>
         </div>
       </div>
     </div>
