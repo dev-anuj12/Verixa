@@ -84,20 +84,36 @@ export default function ExplorePage() {
       .catch(() => {});
   }, []);
 
-  const runSearch = async (overrideQuery?: string, overrideSort?: string) => {
-    const q = (overrideQuery ?? query).trim();
+  const runSearch = async (
+    overrideQuery?: string,
+    overrideSort?: string,
+    overrideDemo?: boolean
+  ) => {
+    const urls = directUrlsText
+      .split(/\r?\n|,/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (urls.length > 6) {
+      setError("Please submit at most 6 product URLs per search.");
+      return;
+    }
+    for (const u of urls) {
+      if (!/^https?:\/\/[^\s]+$/i.test(u)) {
+        setError(`Invalid URL "${u}". Only http:// and https:// product URLs are allowed.`);
+        return;
+      }
+    }
+
+    const q = (overrideQuery ?? query).trim() || (urls.length > 0 ? "Direct Product URL Lookup" : "");
     if (!q) {
-      setError("Enter a product name, brand, model number, or keyword to search.");
+      setError("Enter a product name, brand, model number, or paste direct product URLs.");
       return;
     }
     setSearching(true);
     setError(null);
     setCompareData(null);
     try {
-      const urls = directUrlsText
-        .split(/\r?\n|,/)
-        .map((s) => s.trim())
-        .filter(Boolean);
       const data = await api.exploreSearch({
         q,
         category,
@@ -108,7 +124,7 @@ export default function ExplorePage() {
         availability: availability !== "all" ? availability : undefined,
         sort: overrideSort ?? sort,
         direct_urls: urls,
-        include_demo: includeDemo,
+        include_demo: overrideDemo ?? includeDemo,
       });
       setResult(data);
       setSelectedIds([]);
@@ -117,6 +133,13 @@ export default function ExplorePage() {
     } finally {
       setSearching(false);
     }
+  };
+
+  const handleLoadJudgeDemo = () => {
+    setIncludeDemo(true);
+    setCategory("laptop");
+    setQuery("AeroTech");
+    runSearch("AeroTech", sort, true);
   };
 
   const toggleCompareId = (id: number) => {
@@ -173,8 +196,8 @@ export default function ExplorePage() {
 
   return (
     <AppShell
-      title="Find the Right Product. Verify Before You Buy."
-      subtitle="Search products across shopping platforms. Compare real listings and verify product information before buying."
+      title="Explore Products. Compare Smarter. Buy Confidently."
+      subtitle="Discover products across shopping platforms, compare specifications and prices, and verify product information before purchasing."
     >
       <div className="space-y-6">
         {/* Search & Filters Card */}
@@ -324,31 +347,44 @@ export default function ExplorePage() {
           </div>
 
           {/* Direct Product URLs + Opt-in Demo Toggle */}
-          <div className="grid md:grid-cols-3 gap-3 pt-2 border-t border-slate-100 items-end">
-            <div className="md:col-span-2">
-              <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                Direct Product or Official Manufacturer URLs (optional, one per line)
+          <div className="grid md:grid-cols-3 gap-3 pt-3 border-t border-slate-100 items-start">
+            <div className="md:col-span-2 space-y-1">
+              <label className="block text-xs font-semibold text-navy-900">
+                Direct Product or Official Manufacturer URLs
               </label>
+              <p className="text-[11px] text-slate-500">
+                Paste 1–6 public URLs (one per line) from hp.com, lenovo.com, apple.com, samsung.com, croma.com, etc.
+              </p>
               <textarea
                 rows={2}
                 value={directUrlsText}
                 onChange={(e) => setDirectUrlsText(e.target.value)}
-                placeholder="https://www.amazon.in/dp/... or official manufacturer product page URL"
+                placeholder="https://www.hp.com/in-en/shop/... or official manufacturer product page URL"
                 className="input-field text-xs"
               />
             </div>
-            <label className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs cursor-pointer">
-              <div>
-                <div className="font-semibold text-amber-900">Include Sample Catalog</div>
-                <div className="text-[11px] text-amber-700">Opt-in DEMO DATA for testing</div>
-              </div>
-              <input
-                type="checkbox"
-                checked={includeDemo}
-                onChange={(e) => setIncludeDemo(e.target.checked)}
-                className="h-4 w-4 accent-amber-600"
-              />
-            </label>
+            <div className="space-y-2">
+              <label className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs cursor-pointer">
+                <div>
+                  <div className="font-semibold text-amber-900">Include Sample Catalog (DEMO DATA)</div>
+                  <div className="text-[11px] text-amber-700">AeroTech Aero 14 &amp; Zenith Pro 15</div>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={includeDemo}
+                  onChange={(e) => setIncludeDemo(e.target.checked)}
+                  className="h-4 w-4 accent-amber-600"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={handleLoadJudgeDemo}
+                disabled={searching}
+                className="w-full rounded-xl border border-amber-300 bg-amber-100 hover:bg-amber-200/80 px-3 py-2 text-xs font-semibold text-amber-950 transition"
+              >
+                Load Judge Demo Dataset
+              </button>
+            </div>
           </div>
         </form>
 
@@ -547,6 +583,12 @@ export default function ExplorePage() {
               )}
             </div>
 
+            {result.is_demo && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+                <strong>DEMO DATA:</strong> Demo data is provided to demonstrate VERIXA&apos;s verification and comparison capabilities. It does not represent current retail prices or live availability.
+              </div>
+            )}
+
             {result.listings.length === 0 ? (
               <div className="card p-8 text-center space-y-2">
                 <Package className="h-8 w-8 text-slate-400 mx-auto" />
@@ -584,9 +626,13 @@ export default function ExplorePage() {
                           <span className="absolute top-2 left-2 rounded-md bg-white/95 border border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-navy-900">
                             {item.platform}
                           </span>
-                          {item.is_demo && (
+                          {item.is_demo ? (
                             <span className="absolute top-2 right-2 rounded-md bg-amber-100 border border-amber-300 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
                               DEMO DATA
+                            </span>
+                          ) : (
+                            <span className="absolute top-2 right-2 rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                              LIVE URL
                             </span>
                           )}
                         </div>

@@ -89,3 +89,12 @@ def test_explore_search_sources_compare_variant_and_verify():
     ver_data = ver_r.json()
     assert ver_data["status"] == "complete"
     assert ver_data["provenance_layers"] is not None
+
+    # 7. Invalid / blocked SSRF direct URL returns graceful coverage message instead of crashing
+    bad_url = client.get(
+        "/api/explore/search?q=Test&direct_urls=http://127.0.0.1/secret",
+        headers=hdr_a,
+    )
+    assert bad_url.status_code == 200
+    cov_direct = [c for c in bad_url.json()["coverage"] if c["platform"] == "direct_urls"]
+    assert cov_direct and cov_direct[0]["status"] == "unavailable"

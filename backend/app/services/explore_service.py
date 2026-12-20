@@ -147,7 +147,7 @@ def explore_search(
         "total_results": len(filtered),
         "listings": filtered,
         "matches": matches,
-        "coverage": base_result.get("coverage", []),
+        "coverage": base_result.get("source_coverage") or base_result.get("coverage", []),
         "available_brands": sorted({it["brand"] for it in deduped if it.get("brand")}),
         "available_retailers": sorted({it["platform"] for it in deduped if it.get("platform")}),
     }

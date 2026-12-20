@@ -218,6 +218,20 @@ def get_all_integrations_status() -> List[Dict[str, Any]]:
         )
     )
 
+    # 6. Sample Catalog (DEMO DATA)
+    providers.append(
+        IntegrationProviderInfo(
+            provider_id="sample_catalog",
+            provider_name="Sample Catalog (DEMO DATA)",
+            category="Hackathon Demonstration Dataset",
+            configured=True,
+            connection_status="connected",
+            missing_credentials=[],
+            required_env_vars=[],
+            notes="Opt-in seeded demo catalog (AeroTech Aero 14 8GB/16GB, Zenith Pro 15). Never mixed into live results.",
+        )
+    )
+
     return [p.to_dict() for p in providers]
 
 
