@@ -38,10 +38,10 @@ export const UI_COPY: Record<
   }
 > = {
   en: {
-    heroTitlePrefix: "Before You Buy.",
-    heroTitleAccent: "Verify What You Believe.",
+    heroTitlePrefix: "Verify Before",
+    heroTitleAccent: "You Buy.",
     heroSubtitle:
-      "Compare products, uncover misleading claims, and verify product information with evidence before making a purchase.",
+      "Make confident purchasing decisions with evidence-backed product verification, intelligent comparison and transparent product information.",
     exploreCta: "Explore Products",
     verifyCta: "Verify a Product",
     statusHelp: {

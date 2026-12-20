@@ -9,10 +9,10 @@ import { BrandLogo } from "./BrandLogo";
 const NAV_LINKS = [
   { href: "/#home", label: "Home" },
   { href: "/explore", label: "Explore" },
-  { href: "/shopping", label: "Smart Shopping" },
-  { href: "/verify/invoice", label: "Upload Bill" },
-  { href: "/#features", label: "Features" },
-  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/verify", label: "Verify" },
+  { href: "/compare", label: "Compare" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/#about", label: "About" },
 ];
 
 export function LandingNav({ forceSolid = false }: { forceSolid?: boolean }) {
